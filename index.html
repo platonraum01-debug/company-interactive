@@ -7,6 +7,7 @@
   <meta name="description" content="COMPANY Interactive — игровая экосистема KARMADONOV. Каталог игр, Company Game Center и новости." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://platonraum01-debug.github.io/company-interactive/" />
+  <meta name="google-site-verification" content="2no3TAmPUWFLebuwxEgJOfon_cky032QJJcHeGCFQiQ" />
   <meta property="og:title" content="COMPANY Interactive — Официальный сайт" />
   <meta property="og:description" content="Игровая экосистема KARMADONOV. Каталог игр, Company Game Center и новости." />
   <meta property="og:type" content="website" />
@@ -31,7 +32,6 @@
       --gold-bright: #ffd45e;
       --gold-dim: #8b6b1d;
       --border: rgba(229, 184, 66, 0.28);
-      --danger: #d97706;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -154,11 +154,12 @@
     }
 
     .hero p {
-      color: var(--muted);
+color: var(--muted);
       max-width: 56ch;
       margin-bottom: 24px;
     }
-.actions {
+
+    .actions {
       display: flex;
       gap: 12px;
       flex-wrap: wrap;
@@ -191,77 +192,98 @@
       color: var(--muted);
     }
 
-    /* Loading screen preview (inspired by user's references) */
+    /* Loading screen preview */
     .loader-frame {
       position: relative;
       border-radius: 12px;
       overflow: hidden;
       border: 1px solid var(--border);
-      background:
-        linear-gradient(180deg, rgba(10,12,15,0.45), rgba(10,12,15,0.88)),
-        repeating-linear-gradient(
-          -28deg,
-          rgba(229,184,66,0.06) 0px,
-          rgba(229,184,66,0.06) 2px,
-          transparent 2px,
-          transparent 18px
-        ),
-        linear-gradient(135deg, #1b1e24 0%, #0d0f12 55%, #241d12 100%);
-      padding: 24px;
-      min-height: 360px;
+      background: #0d0f12;
+      aspect-ratio: 16 / 9;
+      min-height: 300px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
     }
 
+    .loader-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+      z-index: 0;
+    }
+
+    .loader-overlay {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px 18px;
+      background: linear-gradient(
+        180deg,
+        rgba(10, 12, 15, 0.55) 0%,
+        rgba(10, 12, 15, 0.08) 45%,
+        rgba(10, 12, 15, 0.92) 100%
+      );
+    }
+
     .loader-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       font-size: 11px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--gold);
-    }
-
-    .loader-center {
-      text-align: center;
-      padding: 16px 0;
-    }
-
-    .loader-game {
-      font-size: 26px;
-      font-weight: 900;
       letter-spacing: 0.08em;
-      margin-top: 8px;
-      text-shadow: 0 2px 18px rgba(0,0,0,0.8);
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      flex-wrap: wrap;
     }
 
-    .loader-sub {
-      font-size: 12px;
-      letter-spacing: 0.22em;
-      color: var(--gold-bright);
-      text-transform: uppercase;
-      margin-top: 4px;
+    .loader-switch {
+      display: inline-flex;
+      gap: 6px;
+    }
+
+    .switch-btn {
+      background: rgba(19, 21, 25, 0.85);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .switch-btn.active {
+      color: #12100a;
+      background: var(--gold);
+      border-color: var(--gold-bright);
     }
 
     .progress-wrap {
-      margin-top: 12px;
+      margin-top: auto;
     }
 
     .progress-pct {
       text-align: center;
       font-weight: 800;
-      font-size: 16px;
+      font-size: 15px;
       color: var(--text);
-      margin-bottom: 6px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+      margin-bottom: 5px;
     }
 
     .progress-bar {
-      height: 14px;
-      background: rgba(0, 0, 0, 0.72);
-      border: 1px solid var(--gold-dim);
+      height: 12px;
+      background: rgba(0, 0, 0, 0.82);
+      border: 1px solid var(--gold);
       border-radius: 4px;
       overflow: hidden;
       padding: 2px;
@@ -269,26 +291,17 @@
 
     .progress-fill {
       height: 100%;
-      width: 0%;
+      width: 72%;
       background: linear-gradient(90deg, var(--gold-dim), var(--gold-bright));
       transition: width 0.25s ease;
     }
 
     .progress-label {
       text-align: center;
-      font-size: 13px;
-      color: var(--muted);
-      margin-top: 8px;
-    }
-
-    .loader-slogan {
-      text-align: center;
-      font-size: 13px;
-      font-style: italic;
-      color: var(--gold);
-      border-top: 1px solid rgba(229, 184, 66, 0.25);
-      padding-top: 10px;
-      margin-top: 12px;
+      font-size: 12px;
+      color: var(--text);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+      margin-top: 6px;
     }
 
     /* Sections */
@@ -324,11 +337,16 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
+      overflow: hidden;
     }
-
-    .card.priority {
-      border-color: var(--gold-bright);
-      box-shadow: 0 0 0 1px rgba(255, 212, 94, 0.2);
+.card-thumb {
+      width: calc(100% + 36px);
+      margin: -18px -18px 12px -18px;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      object-position: center 38%;
+      border-bottom: 1px solid var(--border);
+      display: block;
     }
 
     .badge {
@@ -336,17 +354,12 @@
       font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
-letter-spacing: 0.08em;
+      letter-spacing: 0.08em;
       padding: 4px 8px;
       border-radius: 4px;
-      background: rgba(229, 184, 66, 0.15);
-      color: var(--gold-bright);
-      margin-bottom: 8px;
-    }
-
-    .badge.dev {
       background: rgba(255, 255, 255, 0.06);
       color: var(--muted);
+      margin-bottom: 8px;
     }
 
     .card h3 { font-size: 18px; margin-bottom: 6px; }
@@ -416,7 +429,6 @@ letter-spacing: 0.08em;
   <header>
     <div class="container nav">
       <a href="#top" class="brand">
-        <!-- Эмблема "C" в золотом щите -->
         <svg width="42" height="46" viewBox="0 0 64 70" fill="none" aria-hidden="true">
           <path d="M32 3L59 14V36C59 52 47 62 32 67C17 62 5 52 5 36V14L32 3Z" fill="#17191e" stroke="#e5b842" stroke-width="3"/>
           <path d="M32 10L34.4 15.2L40 15.9L35.8 19.8L36.9 25.4L32 22.6L27.1 25.4L28.2 19.8L24 15.9L29.6 15.2L32 10Z" fill="#ffd45e"/>
@@ -453,36 +465,31 @@ letter-spacing: 0.08em;
 
         <div class="actions">
           <button class="btn-primary" id="downloadBtn" type="button" data-i18n="btn_download">
-            Скачать Company Game Center
+Скачать Company Game Center
           </button>
           <a class="btn-secondary" href="#catalog" data-i18n="btn_catalog">Смотреть 5 игр</a>
         </div>
         <div class="meta-note" id="buildInfo"></div>
       </div>
-<div class="loader-frame" id="loader">
-        <div class="loader-top">
-          <span>COMPANY INTERACTIVE</span>
-          <span data-i18n="preview_tag">Предпросмотр загрузки</span>
-        </div>
 
-        <div class="loader-center">
-          <svg width="78" height="64" viewBox="0 0 120 86" fill="none" aria-hidden="true">
-            <path d="M60 6L92 19V44C92 63 78 75 60 81C42 75 28 63 28 44V19L60 6Z" fill="#15171c" stroke="#e5b842" stroke-width="3.5"/>
-            <path d="M26 30L4 24L10 35L25 39Z" fill="#e5b842"/>
-            <path d="M94 30L116 24L110 35L95 39Z" fill="#e5b842"/>
-            <path d="M72 39C69.6 34.8 65.5 33 61 33C54.3 33 49.5 38.2 49.5 45.5C49.5 52.8 54.3 58 61 58C65.7 58 69.8 55.9 72.3 51.8" stroke="#ffd45e" stroke-width="6" stroke-linecap="round"/>
-          </svg>
-          <div class="loader-game">WORLD OF COMPANY</div>
-          <div class="loader-sub">COMPANY Interactive</div>
-        </div>
-
-        <div class="progress-wrap">
-          <div class="progress-pct" id="pctText">68%</div>
-          <div class="progress-bar">
-            <div class="progress-fill" id="progressFill" style="width: 68%;"></div>
+      <div class="loader-frame" id="loader">
+        <img class="loader-img" id="loaderImg" src="./woc-loading.png" alt="Экран загрузки World of Company" />
+        <div class="loader-overlay">
+          <div class="loader-top">
+            <span id="loaderTitle">WORLD OF COMPANY</span>
+            <div class="loader-switch">
+              <button class="switch-btn active" type="button" data-loader="woc">WOC</button>
+              <button class="switch-btn" type="button" data-loader="wocb">WOC BLITZ</button>
+            </div>
           </div>
-          <div class="progress-label" id="progressLabel" data-i18n="loading_label">Загрузка ресурсов...</div>
-          <div class="loader-slogan" data-i18n="slogan">«Наша история. Наши победы.»</div>
+
+          <div class="progress-wrap">
+            <div class="progress-pct" id="pctText">72%</div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="progressFill" style="width: 72%;"></div>
+            </div>
+            <div class="progress-label" id="progressLabel" data-i18n="loading_label">Загрузка ресурсов...</div>
+          </div>
         </div>
       </div>
     </section>
@@ -502,17 +509,17 @@ letter-spacing: 0.08em;
       <div class="two-col">
         <div class="card">
           <div>
-            <div class="badge" data-i18n="badge_status">Текущий этап</div>
+            <div class="badge" data-i18n="badge_status">В планах</div>
             <h3 data-i18n="about_h1">Честная разработка без заглушек</h3>
             <p data-i18n="about_p1">
-              Мы не выдаём концепты и загрузочные экраны за готовый релиз. Приоритет №1 — прототип
-              World of Company Blitz и подготовка Company Game Center.
+              Мы не выдаём концепты и загрузочные экраны за готовый релиз. Все проекты экосистемы
+              находятся в планах, а дистрибуция готовится через Company Game Center.
             </p>
           </div>
         </div>
         <div class="card">
           <div>
-            <div class="badge" data-i18n="badge_infra">Инфраструктура</div>
+            <div class="badge" data-i18n="badge_infra">В планах</div>
             <h3 data-i18n="about_h2">Доступность и локализация</h3>
             <p data-i18n="about_p2">
               Базовые языки с первого дня — русский и английский. Статическая архитектура сайта рассчитана
@@ -533,9 +540,9 @@ letter-spacing: 0.08em;
         <p class="meta-note" data-i18n="news_1_d">Собран статический шаблон с каталогом из 5 игр, переключателем RU/EN и предпросмотром загрузочного экрана.</p>
       </div>
       <div class="news-item">
-        <div class="news-date">WOCB • MVP</div>
-        <strong data-i18n="news_2_t">Фокус на прототипе World of Company Blitz</strong>
-        <p class="meta-note" data-i18n="news_2_d">Сначала проверяем базовый цикл боя и интерфейса, затем подключаем дистрибуцию через лаунчер.</p>
+        <div class="news-date">WOCB • 10×10</div>
+        <strong data-i18n="news_2_t">Планы по World of Company Blitz</strong>
+        <p class="meta-note" data-i18n="news_2_d">Формат боёв 10×10 и техника до 10 уровня в планах экосистемы вместе с Company Game Center.</p>
       </div>
     </section>
 
@@ -546,7 +553,7 @@ letter-spacing: 0.08em;
       <div class="card">
         <p data-i18n="contacts_text">
           По вопросам тестирования, партнёрства и обратной связи по экосистеме KARMADONOV / COMPANY Interactive
-используйте официальные каналы после публикации домена.
+          используйте официальные каналы после публикации домена.
         </p>
         <div class="meta-note">SHA-256 / Manifest: pending release • RU / EN</div>
       </div>
@@ -554,7 +561,7 @@ letter-spacing: 0.08em;
   </main>
 
   <footer>
-    <div class="container">
+<div class="container">
       COMPANY Interactive • <span data-i18n="slogan">«Наша история. Наши победы.»</span>
     </div>
   </footer>
@@ -582,25 +589,23 @@ letter-spacing: 0.08em;
         btn_download: "Скачать Company Game Center",
         btn_catalog: "Смотреть 5 игр",
         build_info: "Установщик лаунчера ещё не опубликован • Проверка версии и SHA-256 будет активна после сборки.",
-        preview_tag: "Предпросмотр загрузки",
         loading_label: "Загрузка ресурсов...",
         catalog_title: "Каталог игр",
         catalog_note: "Порядок экосистемы: 5 проектов",
         in_dev: "В разработке",
-        priority_badge: "Приоритет №1",
-        dev_badge: "В планах",
+        planned_badge: "В планах",
         about_title: "О компании",
-        badge_status: "Текущий этап",
-        badge_infra: "Инфраструктура",
+        badge_status: "В планах",
+        badge_infra: "В планах",
         about_h1: "Честная разработка без заглушек",
-        about_p1: "Мы не выдаём концепты и загрузочные экраны за готовый релиз. Приоритет №1 — прототип World of Company Blitz и подготовка Company Game Center.",
+        about_p1: "Мы не выдаём концепты и загрузочные экраны за готовый релиз. Все проекты экосистемы находятся в планах, а дистрибуция готовится через Company Game Center.",
         about_h2: "Доступность и локализация",
         about_p2: "Базовые языки с первого дня — русский и английский. Статическая архитектура сайта рассчитана на размещение с минимальными затратами и контролем целостности файлов.",
         news_title: "Новости",
         news_1_t: "Запуск каркаса официального сайта",
         news_1_d: "Собран статический шаблон с каталогом из 5 игр, переключателем RU/EN и предпросмотром загрузочного экрана.",
-        news_2_t: "Фокус на прототипе World of Company Blitz",
-        news_2_d: "Сначала проверяем базовый цикл боя и интерфейса, затем подключаем дистрибуцию через лаунчер.",
+        news_2_t: "Планы по World of Company Blitz",
+        news_2_d: "Формат боёв 10×10 и техника до 10 уровня в планах экосистемы вместе с Company Game Center.",
         contacts_title: "Контакты и поддержка",
         contacts_text: "По вопросам тестирования, партнёрства и обратной связи по экосистеме KARMADONOV / COMPANY Interactive используйте официальные каналы после публикации домена.",
         modal_body: "Установочный файл Company Game Center пока не загружен на сервер. Когда соберёшь релиз, просто замени RELEASE_URL в скрипте и добавь SHA-256 манифест."
@@ -618,28 +623,39 @@ letter-spacing: 0.08em;
         btn_download: "Download Company Game Center",
         btn_catalog: "View 5 Games",
         build_info: "Launcher installer is not published yet • Version & SHA-256 checks will activate after build upload.",
-        preview_tag: "Loading Preview",
         loading_label: "Loading assets...",
         catalog_title: "Games Catalog",
         catalog_note: "Ecosystem order: 5 projects",
         in_dev: "In Development",
-        priority_badge: "Priority #1",
-dev_badge: "Planned",
+        planned_badge: "Planned",
         about_title: "About Company",
-        badge_status: "Current Stage",
-        badge_infra: "Infrastructure",
+        badge_status: "Planned",
+        badge_infra: "Planned",
         about_h1: "Honest Development Without Placeholders",
-        about_p1: "We do not present concepts or loading screens as a finished release. Priority #1 is the World of Company Blitz prototype and Company Game Center.",
-        about_h2: "Accessibility & Localization",
+        about_p1: "We do not present concepts or loading screens as a finished release. All ecosystem titles are planned, with distribution via Company Game Center.",
+about_h2: "Accessibility & Localization",
         about_p2: "Russian and English from day one. Static hosting keeps startup costs minimal while supporting integrity verification.",
         news_title: "News",
         news_1_t: "Official website skeleton launched",
         news_1_d: "Static template created with a 5-game catalog, RU/EN toggle, and loading screen preview.",
-        news_2_t: "Focus on World of Company Blitz prototype",
-        news_2_d: "Validate core combat and UI loop first, then wire launcher distribution.",
+        news_2_t: "Plans for World of Company Blitz",
+        news_2_d: "10v10 battles and tier 10 vehicles are planned alongside Company Game Center.",
         contacts_title: "Contacts & Support",
         contacts_text: "For testing, partnerships, and feedback regarding KARMADONOV / COMPANY Interactive, use official channels once the domain is live.",
         modal_body: "Company Game Center installer is not uploaded yet. Once built, replace RELEASE_URL in the script and publish its SHA-256 manifest."
+      }
+    };
+
+    const LOADERS = {
+      woc: {
+        title: "WORLD OF COMPANY",
+        src: "./woc-loading.png",
+        alt: "Экран загрузки World of Company"
+      },
+      wocb: {
+        title: "WORLD OF COMPANY BLITZ",
+        src: "./wocb-loading.png",
+        alt: "Экран загрузки World of Company Blitz"
       }
     };
 
@@ -647,7 +663,7 @@ dev_badge: "Planned",
       {
         id: "woc",
         title: "WORLD OF COMPANY",
-        priority: false,
+        thumb: "./woc-loading.png",
         desc: {
           RU: "PC-экшен про бронетехнику (17×17 / 15×15, 12 уровней, 11 наций).",
           EN: "PC armored action (17v17 / 15v15, 12 tiers, 11 nations)."
@@ -656,16 +672,16 @@ dev_badge: "Planned",
       {
         id: "wocb",
         title: "WORLD OF COMPANY BLITZ",
-        priority: true,
+        thumb: "./wocb-loading.png",
         desc: {
-          RU: "Главный приоритет: кроссплатформенные танковые бои (старт с прототипа 3×3).",
-          EN: "Top priority: cross-platform tank battles (starting with 3v3 prototype)."
+          RU: "Кроссплатформенные танковые бои 10×10, техника до 10 уровня.",
+          EN: "Cross-platform 10v10 tank battles, up to tier 10 vehicles."
         }
       },
       {
         id: "star-fry",
         title: "STAR FRY",
-        priority: false,
+        thumb: "",
         desc: {
           RU: "Сюжетная трилогия о поиске родителей.",
           EN: "Story trilogy about searching for parents."
@@ -674,7 +690,7 @@ dev_badge: "Planned",
       {
         id: "assault",
         title: "PROJECT: ASSAULT",
-        priority: false,
+        thumb: "",
         desc: {
           RU: "Тактический военный шутер (рабочее название).",
           EN: "Tactical military shooter (working title)."
@@ -683,7 +699,7 @@ dev_badge: "Planned",
       {
         id: "last-signal",
         title: "PROJECT: LAST SIGNAL",
-        priority: false,
+        thumb: "",
         desc: {
           RU: "Одиночное выживание и расследование на арктической станции.",
           EN: "Single-player survival mystery at an Arctic station."
@@ -691,24 +707,36 @@ dev_badge: "Planned",
       }
     ];
 
-    // Замени на реальную ссылку после сборки лаунчера (например, в Yandex Object Storage)
     const RELEASE_URL = "";
 
     let lang = "RU";
+    let activeLoader = "woc";
 
     function renderCatalog() {
       const grid = document.getElementById("catalogGrid");
       const t = I18N[lang];
       grid.innerHTML = GAMES.map(g => `
-        <article class="card ${g.priority ? "priority" : ""}">
+        <article class="card">
           <div>
-            <span class="badge ${g.priority ? "" : "dev"}">${g.priority ? t.priority_badge : t.dev_badge}</span>
+            ${g.thumb ? `<img class="card-thumb" src="${g.thumb}" alt="${g.title}" />` : ""}
+            <span class="badge">${t.planned_badge}</span>
             <h3>${g.title}</h3>
             <p>${g.desc[lang]}</p>
           </div>
           <button class="btn-disabled" type="button" disabled aria-disabled="true">${t.in_dev}</button>
         </article>
       `).join("");
+    }
+
+    function applyLoader() {
+      const item = LOADERS[activeLoader];
+      const img = document.getElementById("loaderImg");
+      img.src = item.src;
+      img.alt = item.alt;
+      document.getElementById("loaderTitle").textContent = item.title;
+      document.querySelectorAll(".switch-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-loader") === activeLoader);
+      });
     }
 
     function applyLang() {
@@ -718,18 +746,24 @@ dev_badge: "Planned",
         const key = el.getAttribute("data-i18n");
         if (t[key]) el.textContent = t[key];
       });
-      document.getElementById("buildInfo").textContent = t.build_info;
+document.getElementById("buildInfo").textContent = t.build_info;
       document.getElementById("langToggle").textContent = lang === "RU" ? "EN" : "RU";
       renderCatalog();
     }
 
-    // Демо-анимация шкалы загрузки (не путать с реальной загрузкой игры)
-    let pct = 68;
+    let pct = 72;
     setInterval(() => {
-pct = pct >= 94 ? 18 : pct + 4;
+      pct = pct >= 96 ? 24 : pct + 4;
       document.getElementById("pctText").textContent = pct + "%";
       document.getElementById("progressFill").style.width = pct + "%";
     }, 1400);
+
+    document.querySelectorAll(".switch-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeLoader = btn.getAttribute("data-loader");
+        applyLoader();
+      });
+    });
 
     document.getElementById("langToggle").addEventListener("click", () => {
       lang = lang === "RU" ? "EN" : "RU";
@@ -751,6 +785,7 @@ pct = pct >= 94 ? 18 : pct + 4;
       if (e.target === modal) modal.classList.remove("open");
     });
 
+    applyLoader();
     applyLang();
   </script>
 </body>
