@@ -213,7 +213,7 @@ color: var(--muted);
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 42%;
+      object-position: center;
       z-index: 0;
     }
 
@@ -227,8 +227,8 @@ color: var(--muted);
       padding: 14px 18px;
       background: linear-gradient(
         180deg,
-        rgba(10, 12, 15, 0.55) 0%,
-        rgba(10, 12, 15, 0.08) 45%,
+        rgba(10, 12, 15, 0.62) 0%,
+        rgba(10, 12, 15, 0.12) 45%,
         rgba(10, 12, 15, 0.92) 100%
       );
     }
@@ -248,10 +248,11 @@ color: var(--muted);
     .loader-switch {
       display: inline-flex;
       gap: 6px;
+      flex-wrap: wrap;
     }
 
     .switch-btn {
-      background: rgba(19, 21, 25, 0.85);
+      background: rgba(19, 21, 25, 0.88);
       color: var(--muted);
       border: 1px solid var(--border);
       border-radius: 5px;
@@ -337,16 +338,18 @@ color: var(--muted);
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
-      overflow: hidden;
+overflow: hidden;
     }
-.card-thumb {
+
+    .card-thumb {
       width: calc(100% + 36px);
       margin: -18px -18px 12px -18px;
       aspect-ratio: 16 / 9;
       object-fit: cover;
-      object-position: center 38%;
+      object-position: center;
       border-bottom: 1px solid var(--border);
       display: block;
+      background: #0d0f12;
     }
 
     .badge {
@@ -464,8 +467,8 @@ color: var(--muted);
         </p>
 
         <div class="actions">
-          <button class="btn-primary" id="downloadBtn" type="button" data-i18n="btn_download">
-Скачать Company Game Center
+<button class="btn-primary" id="downloadBtn" type="button" data-i18n="btn_download">
+            Скачать Company Game Center
           </button>
           <a class="btn-secondary" href="#catalog" data-i18n="btn_catalog">Смотреть 5 игр</a>
         </div>
@@ -473,12 +476,13 @@ color: var(--muted);
       </div>
 
       <div class="loader-frame" id="loader">
-        <img class="loader-img" id="loaderImg" src="./woc-loading.png" alt="Экран загрузки World of Company" />
+        <img class="loader-img" id="loaderImg" src="./6f37d8dd-d4d3-44c5-a5e4-7186b215fff3.jpg" alt="Загрузка Company Game Center" />
         <div class="loader-overlay">
           <div class="loader-top">
-            <span id="loaderTitle">WORLD OF COMPANY</span>
+            <span id="loaderTitle">COMPANY GAME CENTER</span>
             <div class="loader-switch">
-              <button class="switch-btn active" type="button" data-loader="woc">WOC</button>
+              <button class="switch-btn active" type="button" data-loader="gamecenter">GAME CENTER</button>
+              <button class="switch-btn" type="button" data-loader="woc">WOC</button>
               <button class="switch-btn" type="button" data-loader="wocb">WOC BLITZ</button>
             </div>
           </div>
@@ -553,7 +557,7 @@ color: var(--muted);
       <div class="card">
         <p data-i18n="contacts_text">
           По вопросам тестирования, партнёрства и обратной связи по экосистеме KARMADONOV / COMPANY Interactive
-          используйте официальные каналы после публикации домена.
+используйте официальные каналы после публикации домена.
         </p>
         <div class="meta-note">SHA-256 / Manifest: pending release • RU / EN</div>
       </div>
@@ -561,7 +565,7 @@ color: var(--muted);
   </main>
 
   <footer>
-<div class="container">
+    <div class="container">
       COMPANY Interactive • <span data-i18n="slogan">«Наша история. Наши победы.»</span>
     </div>
   </footer>
@@ -631,9 +635,9 @@ color: var(--muted);
         about_title: "About Company",
         badge_status: "Planned",
         badge_infra: "Planned",
-        about_h1: "Honest Development Without Placeholders",
+about_h1: "Honest Development Without Placeholders",
         about_p1: "We do not present concepts or loading screens as a finished release. All ecosystem titles are planned, with distribution via Company Game Center.",
-about_h2: "Accessibility & Localization",
+        about_h2: "Accessibility & Localization",
         about_p2: "Russian and English from day one. Static hosting keeps startup costs minimal while supporting integrity verification.",
         news_title: "News",
         news_1_t: "Official website skeleton launched",
@@ -647,15 +651,20 @@ about_h2: "Accessibility & Localization",
     };
 
     const LOADERS = {
+      gamecenter: {
+        title: "COMPANY GAME CENTER",
+        src: "./6f37d8dd-d4d3-44c5-a5e4-7186b215fff3.jpg",
+        alt: "Загрузка Company Game Center"
+      },
       woc: {
         title: "WORLD OF COMPANY",
-        src: "./woc-loading.png",
-        alt: "Экран загрузки World of Company"
+        src: "./026de2ab-408b-4818-99e5-0743ef9fe5e1.jpg",
+        alt: "Загрузка World of Company"
       },
       wocb: {
         title: "WORLD OF COMPANY BLITZ",
-        src: "./wocb-loading.png",
-        alt: "Экран загрузки World of Company Blitz"
+        src: "./596d7918-5f76-4bcc-b474-8b3ffa6fa754.jpg",
+        alt: "Загрузка World of Company Blitz"
       }
     };
 
@@ -663,7 +672,7 @@ about_h2: "Accessibility & Localization",
       {
         id: "woc",
         title: "WORLD OF COMPANY",
-        thumb: "./woc-loading.png",
+        thumb: "./026de2ab-408b-4818-99e5-0743ef9fe5e1.jpg",
         desc: {
           RU: "PC-экшен про бронетехнику (17×17 / 15×15, 12 уровней, 11 наций).",
           EN: "PC armored action (17v17 / 15v15, 12 tiers, 11 nations)."
@@ -672,7 +681,7 @@ about_h2: "Accessibility & Localization",
       {
         id: "wocb",
         title: "WORLD OF COMPANY BLITZ",
-        thumb: "./wocb-loading.png",
+        thumb: "./596d7918-5f76-4bcc-b474-8b3ffa6fa754.jpg",
         desc: {
           RU: "Кроссплатформенные танковые бои 10×10, техника до 10 уровня.",
           EN: "Cross-platform 10v10 tank battles, up to tier 10 vehicles."
@@ -681,7 +690,7 @@ about_h2: "Accessibility & Localization",
       {
         id: "star-fry",
         title: "STAR FRY",
-        thumb: "",
+        thumb: "./ea3ea9a1-defd-47b7-958a-925576365ca6.jpg",
         desc: {
           RU: "Сюжетная трилогия о поиске родителей.",
           EN: "Story trilogy about searching for parents."
@@ -690,7 +699,7 @@ about_h2: "Accessibility & Localization",
       {
         id: "assault",
         title: "PROJECT: ASSAULT",
-        thumb: "",
+        thumb: "./c37764cb-0e31-4b7a-b6ed-ed11d4fed3b8.jpg",
         desc: {
           RU: "Тактический военный шутер (рабочее название).",
           EN: "Tactical military shooter (working title)."
@@ -699,7 +708,7 @@ about_h2: "Accessibility & Localization",
       {
         id: "last-signal",
         title: "PROJECT: LAST SIGNAL",
-        thumb: "",
+        thumb: "./3d005a2b-2417-4208-b3a0-f6143af13710.jpg",
         desc: {
           RU: "Одиночное выживание и расследование на арктической станции.",
           EN: "Single-player survival mystery at an Arctic station."
@@ -710,7 +719,7 @@ about_h2: "Accessibility & Localization",
     const RELEASE_URL = "";
 
     let lang = "RU";
-    let activeLoader = "woc";
+    let activeLoader = "gamecenter";
 
     function renderCatalog() {
       const grid = document.getElementById("catalogGrid");
@@ -718,7 +727,7 @@ about_h2: "Accessibility & Localization",
       grid.innerHTML = GAMES.map(g => `
         <article class="card">
           <div>
-            ${g.thumb ? `<img class="card-thumb" src="${g.thumb}" alt="${g.title}" />` : ""}
+            ${g.thumb ? `<img class="card-thumb" src="${g.thumb}" alt="${g.title}" loading="lazy" />` : ""}
             <span class="badge">${t.planned_badge}</span>
             <h3>${g.title}</h3>
             <p>${g.desc[lang]}</p>
@@ -730,7 +739,7 @@ about_h2: "Accessibility & Localization",
 
     function applyLoader() {
       const item = LOADERS[activeLoader];
-      const img = document.getElementById("loaderImg");
+const img = document.getElementById("loaderImg");
       img.src = item.src;
       img.alt = item.alt;
       document.getElementById("loaderTitle").textContent = item.title;
@@ -746,7 +755,7 @@ about_h2: "Accessibility & Localization",
         const key = el.getAttribute("data-i18n");
         if (t[key]) el.textContent = t[key];
       });
-document.getElementById("buildInfo").textContent = t.build_info;
+      document.getElementById("buildInfo").textContent = t.build_info;
       document.getElementById("langToggle").textContent = lang === "RU" ? "EN" : "RU";
       renderCatalog();
     }
